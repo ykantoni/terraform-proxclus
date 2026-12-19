@@ -47,3 +47,25 @@ generate:
 
 endpoints:
     just -f {{k8s}}/Justfile tf={{tf}} endpoints
+
+# OpenBao on this host; see terraform-proxclus-vm-infra/openbao/README.md.
+bao-init:
+    just -f {{vm}}/Justfile bao-init
+
+bao-unseal:
+    just -f {{vm}}/Justfile bao-unseal
+
+bao-login:
+    just -f {{vm}}/Justfile bao-login
+
+bao-k8s:
+    just -f {{vm}}/Justfile bao-k8s
+
+bao-seed-postgres:
+    just -f {{vm}}/Justfile bao-seed-postgres
+
+bao-backup:
+    just -f {{vm}}/Justfile bao-backup
+
+bao-destroy:
+    just -f {{vm}}/Justfile tf={{tf}} bao-destroy
